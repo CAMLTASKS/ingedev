@@ -1,0 +1,75 @@
+$neon: #00ff9c;
+$bg: #000;
+$terminal: #0aff8a;
+
+* {
+  font-family: 'Courier New', monospace;
+  box-sizing: border-box;
+}
+
+.screen {
+  background: $bg;
+  color: $terminal;
+  padding: 20px;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.scanline {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(0,255,0,0.05) 51%
+  );
+  animation: scan 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.glitch {
+  font-size: 30px;
+  text-shadow: 0 0 6px $neon;
+  position: relative;
+  animation: flicker 1.5s infinite;
+}
+
+@keyframes flicker {
+  0% { opacity: 1; }
+  5% { opacity: .4; }
+  10% { opacity: .9; }
+  15% { opacity: .2; }
+  100% { opacity: 1; }
+}
+
+.terminal, .templates {
+  margin-top: 20px;
+  border: 1px solid $terminal;
+  padding: 10px;
+}
+
+button {
+  background: transparent;
+  border: none;
+  color: $terminal;
+  cursor: pointer;
+  transition: 0.2s;
+
+  &:hover {
+    color: $neon;
+    text-shadow: 0 0 10px $neon;
+  }
+}
+
+footer {
+  margin-top: 30px;
+  opacity: .6;
+}

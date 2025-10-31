@@ -1,0 +1,31 @@
+<div class="screen">
+  <div class="scanline"></div>
+  
+  <header>
+    <h1 class="glitch">{{ title }}</h1>
+    <p class="subtitle">{{ subtitle }}</p>
+  </header>
+
+  <section class="terminal">
+    <h2>System Logs</h2>
+    <pre>
+<span *ngFor="let log of logs; let i = index">
+[{{ i | number:'2.0' }}] {{ log }}
+</span></pre>
+  </section>
+
+  <section class="templates">
+    <h2>Templates</h2>
+    <ul>
+      <li *ngFor="let t of templates">
+        <button (click)="showTemplate(t.content)">
+          {{ t.name }} >>
+        </button>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Root Access Granted — Monitoring Network Traffic...</p>
+  </footer>
+</div>
